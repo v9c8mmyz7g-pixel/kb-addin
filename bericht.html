@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Kostenübersicht – Bericht</title>
+<style>
+  @page { size: 420mm 297mm; margin: 0; }
+  :root{
+    --ink:#1D1D1F; --sec:#86868B; --light:#AEAEB2; --hair:#E5E5EA; --bg:#F5F5F7; --card:#FFFFFF;
+    --blue:#0A84FF; --tint:#E3F0FF;
+    --red:#D70015; --redf:#FFE5E3; --redd:#FF3B30; --redp:#FFB3AE;
+    --grn:#248A3D; --grnf:#E3F6E8; --grnd:#34C759; --grnp:#A6E3B5;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#d9d9de}
+  body{font-family:"Fieldwork Hum","Fieldwork","Inter",-apple-system,"Helvetica Neue",sans-serif;color:var(--ink);
+       -webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+  .page{width:420mm;height:297mm;background:var(--bg);padding:13mm 14mm 10mm;position:relative;overflow:hidden;margin:0 auto 12px;page-break-after:always}
+  .page:last-child{page-break-after:auto;margin-bottom:0}
+  @media print{html,body{background:var(--bg)} .page{margin:0}}
+  .num{text-align:right;white-space:nowrap}
+  .sec{color:var(--sec)}
+
+  /* Kopf */
+  .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:7mm}
+  .head h1{font-size:34px;font-weight:700;letter-spacing:-.6px;line-height:1}
+  .head .proj{font-size:15px;font-weight:600;color:var(--blue);margin-top:7px}
+  .head .meta{text-align:right;font-size:11.5px;color:var(--sec);line-height:1.6}
+  .head .meta b{color:var(--ink);font-weight:600}
+
+  .card{background:var(--card);border-radius:var(--r);padding:16px 20px}
+  .card h2{font-size:16px;font-weight:700;letter-spacing:-.2px}
+  .card .ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .card .note{font-size:10.5px;color:var(--sec)}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-bottom:5mm}
+  .kpi .l{font-size:12.5px;font-weight:600;color:var(--sec)}
+  .kpi .v{font-size:31px;font-weight:700;letter-spacing:-.6px;margin:8px 0 9px}
+  .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .p-blue{background:var(--tint);color:var(--blue)} .p-grey{background:#F2F2F5;color:var(--sec)}
+  .p-red{background:var(--redf);color:var(--red)} .p-grn{background:var(--grnf);color:var(--grn)}
+  .t-red{color:var(--red);font-weight:600} .t-grn{color:var(--grn);font-weight:600} .t-grey{color:var(--sec)}
+  .chip{border-radius:999px;padding:2px 9px;font-weight:600;font-size:11px}
+
+  /* Raster Seite 1 */
+  .row2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5mm;margin-bottom:5mm}
+  .devcard{padding-bottom:12px}
+  .grid1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:5mm;height:calc(297mm - 13mm - 10mm - 58px - 7mm - 128px - 5mm)}
+  .col{display:flex;flex-direction:column;gap:5mm;min-height:0}
+
+  table{border-collapse:collapse;width:100%}
+  .kg th{font-size:10px;font-weight:600;color:var(--sec);text-align:right;padding:0 4px 7px;border-bottom:1.2px solid var(--ink);white-space:nowrap}
+  .kg th:first-child{text-align:left;padding-left:0}
+  .kg td{font-size:12px;padding:12px 4px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+  .kg td:first-child{text-align:left;padding-left:0}
+  .kg tr.s td{font-weight:700;border-top:1px solid var(--sec)}
+  .kg tr.gap td{padding-top:26px}
+  .kg tr.s td{border-bottom:none}
+  .kg tr.t td{font-weight:700;font-size:14px;border-top:1.6px solid var(--ink);border-bottom:none}
+  .kg td.dash{color:var(--light)}
+  .legend{display:flex;gap:8px;font-size:10.5px}
+
+  /* Abweichungsliste */
+  .dev{display:grid;grid-template-columns:250px minmax(0,1fr) 120px 66px minmax(0,1.25fr);align-items:center;column-gap:0}
+  .dev .hd{font-size:10.5px;font-weight:600;color:var(--sec);padding:0 5px 6px;white-space:nowrap;border-bottom:1.2px solid var(--ink)}
+  .dev .c{height:23px;display:flex;align-items:center;border-bottom:1px solid var(--hair);font-size:12.5px;min-width:0;padding:0 5px;white-space:nowrap;overflow:hidden}
+  .dev .c.band{background:#F5F5F7;font-weight:700}
+  .dev .c.nm.band{justify-content:flex-start;overflow:visible;position:relative;z-index:1}
+  .dev .nm{justify-content:flex-end;text-align:right}
+  .dev .bm{color:var(--sec);font-size:11.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;line-height:23px}
+  .dev svg{display:block;width:100%;height:31px}
+  .dev .pv{justify-content:flex-end} .dev .pc{justify-content:center}
+
+  /* Übersicht */
+  .ov th{font-size:10.5px;font-weight:600;color:var(--sec);text-align:right;padding:0 5px 6px;vertical-align:bottom;line-height:1.25;border-bottom:1.2px solid var(--ink)}
+  .ov th.l{text-align:left}
+  .ov .grp th{border-bottom:none;padding-bottom:4px;font-size:10.5px;color:var(--ink);text-align:center}
+  .ov .grp th span{display:block;border-bottom:1px solid var(--light);padding-bottom:3px;margin:0 4px}
+  .ov td{font-size:12px;padding:0 5px;height:24.5px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+  .ov td.l{text-align:left} .ov td.nr{color:var(--sec);width:26px}
+  .ov tr.sec td{font-weight:700;font-size:12.5px;height:30px;border-bottom:1px solid var(--hair);padding-top:6px}
+  .ov tr.sub td{font-weight:700;background:#F5F5F7;border-bottom:none}
+  .ov tr.tot td{font-weight:700;font-size:13.5px;border-top:1.6px solid var(--ink);border-bottom:none;height:32px}
+  .ov td.bem{color:var(--sec);font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+  .ov .zero{color:var(--light)}
+  .st{display:flex;align-items:center;gap:6px;justify-content:flex-start}
+  .bar{width:46px;height:5px;border-radius:3px;background:#EDEDF0;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--blue);border-radius:3px}
+  .foot{position:absolute;left:14mm;right:14mm;bottom:5mm;display:flex;justify-content:space-between;font-size:9.5px;color:var(--sec)}
+  .notes{font-size:10px;color:var(--sec);margin-top:10px;line-height:1.55}
+.bar-print{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:20px;background:#1D1D1F;color:#fff;font-size:13px;padding:10px 18px;margin-bottom:12px}
+  .bar-print button{font:inherit;font-weight:600;background:#0A84FF;color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer}
+  @media print{.bar-print{display:none}}
+  .bar-hide .bar-print{display:none}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="bar-print" id="pbar"><span><b>Kostenübersicht – Bericht</b> · zum Speichern: Drucken → „Als PDF sichern“, Format A3 quer, Ränder „Keine“</span><button onclick="window.print()">Drucken / PDF</button></div>
+<script>window.DATA = null;</script>
+<script>
+async function decodeHash(h){
+  h = decodeURIComponent(h.replace(/^#/, ""));
+  const kind = h.slice(0, 2); let b64 = h.slice(2).replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  let bytes = bin;
+  if (kind === "z:") {
+    const ds = new DecompressionStream("deflate-raw");
+    bytes = new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(ds)).arrayBuffer());
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function start(){
+  if (location.search.indexOf("vorschau") >= 0) document.body.classList.add("bar-hide");
+  let D = window.DATA;
+  if (!D && location.hash.length > 3) {
+    try { D = await decodeHash(location.hash); }
+    catch(e){ document.getElementById("root").innerHTML = '<p style="padding:40px;font-size:16px">Die Berichtsdaten konnten nicht gelesen werden. Bitte den Bericht erneut aus Excel öffnen.</p>'; return; }
+  }
+  if (!D) { document.getElementById("root").innerHTML = '<p style="padding:40px;font-size:16px">Keine Daten – diese Seite wird vom Excel-Add-in „Kostenbericht“ geöffnet.</p>'; return; }
+  document.title = "Kostenübersicht – " + (D.proj || "Bericht");
+  render(D);
+}
+function render(D){
+const de0 = v => (v==null||v==="")?"":Math.round(v).toLocaleString("de-DE");
+const eur = v => (v==null||v==="")?"–":de0(v)+" €";
+const sgn = v => v>0.5?"+":(v<-0.5?"−":"±");
+const abwTxt = v => v==null?"":sgn(v)+de0(Math.abs(v))+" €";
+const pctTxt = p => p==null?"":(p>0.0005?"+":p<-0.0005?"−":"±")+Math.round(Math.abs(p)*100)+" %";
+const mio = v => v>=1e6 ? (v/1e6).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mio €" : de0(v)+" €";
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pillCls(pct, abw){
+  if (pct!=null && pct>0.1) return "pill p-red";
+  if (pct!=null && pct<-0.1) return "pill p-grn";
+  if (abw!=null && abw>0.5) return "t-red";
+  if (abw!=null && abw<-0.5) return "t-grn";
+  return "t-grey";
+}
+function pillAbw(abw,pct){ return abw==null?"":`<span class="${pillCls(pct,abw)}">${abwTxt(abw)}</span>`; }
+function pillPct(abw,pct){ return pct==null?"":`<span class="${pillCls(pct,abw)}">${pctTxt(pct)}</span>`; }
+
+const T = D.rows.find(r=>r.type==="tot") || {};
+const footer = n => `<div class="foot"><span>Kostenübersicht · ${esc(D.proj)}</span><span>Stand ${esc(D.stand)} · Seite ${n} / 2</span></div>`;
+const head = (title) => `<div class="head"><div><h1>${title}</h1><div class="proj">${esc(D.proj)}</div></div>
+  <div class="meta">Bauherr <b>${esc(D.bauherr)}</b><br>Stand <b>${esc(D.stand)}</b> · Kostenberechnung vom <b>${esc(D.kbdate)}</b><br>Alle Beträge in € brutto inkl. MwSt</div></div>`;
+
+/* ---------------- Seite 1: Cockpit */
+const kb=T.kb||0, ag=T.ages||0, bz=T.bezahlt||0, pg=T.prognose||0, ab=T.abw, pc=T.pct;
+const kpiDev = pc==null?"":`<span class="${pillCls(pc,ab).replace('t-','pill p-').replace('p-grey','p-grey')}">${pctTxt(pc)} · ${abwTxt(ab)} zur KB</span>`;
+const devPill = (pc!=null&&Math.abs(pc)>0.1) ? `<span class="${pillCls(pc,ab)}">${pctTxt(pc)} · ${abwTxt(ab)} zur KB</span>`
+              : `<span class="pill" style="background:#fff;padding-left:0" ><span class="${pillCls(pc,ab)}">${pctTxt(pc)} · ${abwTxt(ab)} zur KB</span></span>`;
+let p1 = head("Kostenübersicht");
+p1 += `<div class="kpis">
+ <div class="card kpi"><div class="l">Kostenberechnung</div><div class="v">${eur(kb)}</div><span class="pill p-grey">Budget nach DIN 276</span></div>
+ <div class="card kpi"><div class="l">Beauftragt</div><div class="v">${eur(ag)}</div><span class="pill p-blue">${kb?Math.round(ag/kb*100):0} % der Kostenberechnung</span></div>
+ <div class="card kpi"><div class="l">Bezahlt</div><div class="v">${eur(bz)}</div><span class="pill p-blue">${pg?Math.round(bz/pg*100):0} % der Prognose</span></div>
+ <div class="card kpi"><div class="l">Prognose Endkosten</div><div class="v">${eur(pg)}</div>${devPill}</div>
+</div>`;
+
+// KG-Tabelle
+let kgt = `<table class="kg"><tr><th>Kostengruppe</th><th>Kostenrahmen</th><th>Kostenschätzung</th><th>Kostenberechnung</th><th>Beauftragt</th><th>Bezahlt</th><th>Prognose</th><th>Abweichung</th><th>in %</th></tr>`;
+D.kg.forEach((k,i)=>{
+  const cls = i===2?"s":(i===3?"gap":(i===4?"t":""));
+  const c = x => (typeof x==="number" && Math.abs(x)>0.5) ? `<td>${de0(x)}</td>` : `<td class="dash">–</td>`;
+  kgt += `<tr class="${cls}"><td>${esc((k.label||"").replace(/\s{2,}/g,"  "))}</td>${c(k.kr)}${c(k.ks)}${c(k.kb)}${c(k.auftrag)}${c(k.bezahlt)}${c(k.prognose)}
+     <td>${typeof k.abw==="number"?pillAbw(k.abw,typeof k.pct==="number"?k.pct:null):""}</td><td>${typeof k.pct==="number"?pillPct(k.abw,k.pct):""}</td></tr>`;
+});
+kgt += `</table>`;
+
+// Kostenstufen-Diagramm (SVG)
+function stageChart(W,H){
+  const m={l:46,r:16,t:26,b:58}, w=W-m.l-m.r, h=H-m.t-m.b;
+  const ys=[0.5,1.4], X = x => m.l + (x+0.3)/(4.4+0.3)*w, Y = y => m.t + (ys[1]-Math.max(ys[0],Math.min(ys[1],y)))/(ys[1]-ys[0])*h;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" font-family="inherit">`;
+  for(let g=0.6; g<=1.401; g+=0.2){ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#EEEEF0"/>
+     <text x="${m.l-8}" y="${Y(g)+4}" font-size="10.5" fill="#8E8E93" text-anchor="end">${Math.round(g*100)} %</text>`; }
+  s += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(1)}" y2="${Y(1)}" stroke="#B0B0B5" stroke-dasharray="3 3"/><text x="${m.l+4}" y="${Y(1)-5}" font-size="10" fill="#8E8E93">KB</text>`;
+  D.phases.forEach(p=>{ s+=`<text x="${X(p.x)}" y="${m.t-10}" font-size="11" font-weight="600" fill="#8E8E93" text-anchor="middle">${esc(p.label)}</text>`; });
+  const P = D.path.slice().sort((a,b)=>a.x-b.x);
+  if (D.heute && D.heute.x!=null && D.heute.y!=null) P.push({x:D.heute.x,y:D.heute.y,tol:D.heute.tol});
+  if (P.length){
+    const up = P.map(p=>`${X(p.x)},${Y(p.y*(1+p.tol))}`), dn = P.slice().reverse().map(p=>`${X(p.x)},${Y(p.y*(1-p.tol))}`);
+    s += `<polygon points="${up.concat(dn).join(" ")}" fill="#0A84FF" fill-opacity="0.07"/>`;
+    s += `<polyline points="${up.join(" ")}" fill="none" stroke="#0A84FF" stroke-width="1"/><polyline points="${P.map(p=>`${X(p.x)},${Y(p.y*(1-p.tol))}`).join(" ")}" fill="none" stroke="#0A84FF" stroke-width="1"/>`;
+  }
+  if (D.future.length>1){
+    const F=D.future; const pl=k=>F.map(f=>`${X(f.x)},${Y(f[k])}`).join(" ");
+    s += `<polyline points="${pl("o")}" fill="none" stroke="#C7C7CC" stroke-dasharray="4 3"/><polyline points="${pl("u")}" fill="none" stroke="#C7C7CC" stroke-dasharray="4 3"/>
+          <polyline points="${pl("y")}" fill="none" stroke="#C7C7CC" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+  }
+  D.stages.forEach(st=>{ if(st.x!=null && st.y!=null && st.tol){ s+=`<line x1="${X(st.x)}" x2="${X(st.x)}" y1="${Y(st.y*(1+st.tol/st.y))}" y2="${Y(st.y*(1-st.tol/st.y))}" stroke="#0A84FF" stroke-width="1"/>`; }});
+  if (P.length) s += `<polyline points="${P.map(p=>`${X(p.x)},${Y(p.y)}`).join(" ")}" fill="none" stroke="#1D1D1F" stroke-width="2"/>`;
+  D.path.filter(p=>p.stich).forEach(p=>{ s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="2.6" fill="#8E8E93"/>`; });
+  D.stages.forEach(st=>{
+    if(st.x==null) return;
+    if(st.y!=null) s+=`<circle cx="${X(st.x)}" cy="${Y(st.y)}" r="5.5" fill="#1D1D1F" stroke="#fff" stroke-width="2"/>`;
+    else if(st.open!=null) s+=`<circle cx="${X(st.x)}" cy="${Y(st.open)}" r="5" fill="#fff" stroke="#AEAEB2" stroke-width="1.5"/>`;
+    const L=(st.label||"").split("\n");
+    s+=`<text x="${X(st.x)}" y="${H-m.b+28}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D1D1F">${esc(L[0])}</text>
+        <text x="${X(st.x)}" y="${H-m.b+44}" text-anchor="middle" font-size="10.5" fill="#86868B">${esc((L[1]||"").replace(" Mio"," Mio €"))}</text>`;
+  });
+  if (D.heute && D.heute.y!=null){
+    s+=`<circle cx="${X(D.heute.x)}" cy="${Y(D.heute.y)}" r="6" fill="#0A84FF" stroke="#fff" stroke-width="2"/>
+        <text x="${X(D.heute.x)+10}" y="${Y(D.heute.y)-9}" font-size="12" font-weight="700" fill="#0A84FF">${esc((D.heute.label||"").replace(/\s+/," "))}${D.heute.label&&D.heute.label.includes("Mio")?" €":""}</text>`;
+  }
+  return s+`</svg>`;
+}
+
+// Abweichung je Gewerk
+const maxAbs = Math.max(1,...D.dev.filter(d=>d.type==="g").map(d=>Math.abs(d.abw||0)));
+function lolli(d){
+  const zero = `<i style="position:absolute;left:50%;top:0;bottom:0;width:1.2px;background:#1D1D1F;transform:translateX(-50%)"></i>`;
+  if(d.type!=="g") return `<div style="position:relative;width:100%;height:100%">${zero}</div>`;
+  const a=d.abw||0, p=d.pct, strong = p==null || Math.abs(p)>0.1;
+  const col = a>0.5 ? (strong?"#FF3B30":"#FFB3AE") : a<-0.5 ? (strong?"#34C759":"#A6E3B5") : "#AEAEB2";
+  const x = 50 + a/maxAbs*46, lo=Math.min(50,x), wd=Math.abs(x-50);
+  return `<div style="position:relative;width:100%;height:100%">${zero}
+    <i style="position:absolute;left:${lo}%;width:${wd}%;top:50%;height:2px;margin-top:-1px;background:${col}"></i>
+    <i style="position:absolute;left:${x}%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:${col};border:1.5px solid #fff"></i></div>`;
+}
+let dv = `<div class="dev"><div class="hd" style="text-align:right">Gewerk</div><div class="hd" style="display:flex;justify-content:space-between"><span>← Einsparung</span><span>Mehrkosten →</span></div>
+  <div class="hd" style="text-align:right">Abweichung</div><div class="hd" style="text-align:center">in %</div><div class="hd">Begründung</div>`;
+D.dev.forEach(d=>{
+  const b = d.type==="band" ? " band" : "";
+  const nm = d.type==="band" ? esc((d.name||"").replace(/\s+Bauwerk\s+–\s+/," ")) : esc(d.name);
+  dv += `<div class="c nm${b}">${nm}</div><div class="c${b}" style="padding:0">${lolli(d)}</div>
+         <div class="c pv${b}">${pillAbw(d.abw,d.pct)}</div><div class="c pc${b}">${pillPct(d.abw,d.pct)}</div><div class="c${b}" style="min-width:0"><span class="bm">${esc(d.type==="band"?"":d.bem)}</span></div>`;
+});
+dv += `</div>`;
+
+p1 += `<div class="row2">
+    <div class="card"><div class="ch"><h2>Kosten nach Kostengruppen</h2><div class="legend"><span class="pill p-grn">Einsparung &gt; 10 %</span><span class="pill" style="background:#F2F2F5;color:#6E6E73">bis ±10 %</span><span class="pill p-red">Mehrkosten &gt; 10 %</span></div></div>${kgt}</div>
+    <div class="card" style="display:flex;flex-direction:column"><div class="ch"><h2>Kostenentwicklung über die Kostenstufen</h2><span class="note">in % der KB · Fläche = Genauigkeit der Stufe</span></div>
+      <div style="flex:1">${stageChart(640,262)}</div></div>
+  </div>
+  <div class="card devcard"><div class="ch"><h2>Abweichung je Gewerk</h2><span class="note">${esc(D.devnote||"")}</span></div>${dv}</div>
+${footer(1)}`;
+
+/* ---------------- Seite 2: Übersicht */
+const st = r => {
+  const s=r.status||"–", f=Math.max(0,Math.min(1,r.stand||0));
+  if(s==="abgerechnet") return `<span class="st"><span class="chip p-grn">abgerechnet</span></span>`;
+  if(s==="über Auftrag") return `<span class="st"><span class="chip p-red">über Auftrag</span></span>`;
+  if(s==="laufend") return `<span class="st"><span class="bar"><i style="width:${Math.round(f*100)}%"></i></span><span class="sec">${Math.round(f*100)} %</span></span>`;
+  return `<span class="zero">–</span>`;
+};
+const n = (v,z) => (v==null||v==="")?"":(Math.abs(v)<0.5?`<span class="zero">${z?"–":"0"}</span>`:de0(v));
+let ov = `<table class="ov"><tr class="grp"><th colspan="3"></th><th><span>Berechnung</span></th><th colspan="4"><span>Vergabe · Kostenanschlag</span></th>
+  <th colspan="3"><span>Abrechnung</span></th><th colspan="4"><span>Prognose · Kostenfeststellung</span></th><th></th></tr>
+  <tr><th class="l">Nr.</th><th class="l">Gewerk</th><th class="l">Firma</th><th>Kosten-<br>berechnung</th><th>Bepreistes<br>LV</th><th>Auftrags-<br>summe</th><th>Nachträge<br>beauftragt</th><th>Auftrag<br>gesamt</th>
+  <th>Gezahlt</th><th class="l" style="padding-left:12px">Stand<br>Abrechnung</th><th>Noch offen<br>(Auftrag)</th><th>Prognose<br>Endkosten</th><th>SR</th><th>Abweichung<br>zur KB</th><th style="text-align:center">in %</th><th class="l">Bemerkung</th></tr>`;
+D.rows.forEach(r=>{
+  if(r.type==="sec"){ ov += `<tr class="sec"><td class="l" colspan="16">${esc(r.nr)}</td></tr>`; return; }
+  const lab = r.type==="g" ? `<td class="nr l">${esc(r.nr)}</td><td class="l">${esc(r.gewerk)}</td><td class="l sec">${esc(r.firma||"")}</td>`
+                           : `<td class="l" colspan="3">${esc(r.nr)}</td>`;
+  ov += `<tr class="${r.type}">${lab}<td>${n(r.kb,1)}</td><td>${n(r.lv,1)}</td><td>${n(r.auftrag,1)}</td><td>${n(r.na,1)}</td><td>${n(r.ages,1)}</td>
+     <td>${n(r.bezahlt,1)}</td><td class="l" style="padding-left:12px">${r.type==="g"?st(r):(r.stand!=null?`<span class="sec">${Math.round(r.stand*100)} % bezahlt</span>`:"")}</td>
+     <td>${n(r.offen,1)}</td><td style="font-weight:600">${n(r.prognose,1)}</td><td style="text-align:center;color:var(--grn)">${r.sr==="✓"?"✓":""}</td>
+     <td>${(r.kb||r.prognose)?pillAbw(r.abw,r.pct):""}</td><td style="text-align:center">${(r.kb||r.prognose)?pillPct(r.abw,r.pct):""}</td><td class="l bem">${esc(r.bem||"")}</td></tr>`;
+});
+ov += `</table>`;
+let p2 = head("Übersicht Gewerke") + `<div class="card" style="padding:14px 18px 16px">${ov}
+  <div class="notes">Prognose = Auftrag gesamt + angemeldete Nachträge + erwartete Mehr-/Minderungen, mindestens bereits gezahlt. Ohne Auftrag: bepreistes LV, sonst Kostenberechnung. Nach Schlussrechnung (SR ✓): gezahlter Betrag.<br>
+  Abweichung zur Kostenberechnung: farbig hinterlegt = mehr als 10 % (grün Einsparung, rot Mehrkosten), bis 10 % nur farbige Zahl.</div></div>${footer(2)}`;
+
+document.getElementById("root").innerHTML = `<section class="page">${p1}</section><section class="page">${p2}</section>`;
+}
+start();
+</script>
+</body>
+</html>
