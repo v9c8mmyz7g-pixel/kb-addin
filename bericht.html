@@ -7,7 +7,7 @@
 <style>
   @page { size: 420mm 297mm; margin: 0; }
   :root{
-    --ink:#1D1D1F; --sec:#86868B; --light:#AEAEB2; --hair:#E5E5EA; --bg:#F5F5F7; --card:#FFFFFF;
+    --ink:#1D1D1F; --sec:#86868B; --light:#AEAEB2; --hair:#E5E5EA; --bg:#FFFFFF; --card:#FFFFFF; --frame:#C7C7CC;
     --blue:#0A84FF; --tint:#E3F0FF;
     --red:#D70015; --redf:#FFE5E3; --redd:#FF3B30; --redp:#FFB3AE;
     --grn:#248A3D; --grnf:#E3F6E8; --grnd:#34C759; --grnp:#A6E3B5;
@@ -30,7 +30,7 @@
   .head .meta{text-align:right;font-size:11.5px;color:var(--sec);line-height:1.6}
   .head .meta b{color:var(--ink);font-weight:600}
 
-  .card{background:var(--card);border-radius:var(--r);padding:16px 20px}
+  .card{background:var(--card);border-radius:var(--r);padding:16px 20px;box-shadow:inset 0 0 0 0.6pt var(--frame)}
   .card h2{font-size:16px;font-weight:700;letter-spacing:-.2px}
   .card .ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
   .card .note{font-size:10.5px;color:var(--sec)}
@@ -46,7 +46,7 @@
   .chip{border-radius:999px;padding:2px 9px;font-weight:600;font-size:11px}
 
   /* Raster Seite 1 */
-  .row2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5mm;margin-bottom:5mm}
+  .row2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:5mm;margin-bottom:5mm}
   .devcard{padding-bottom:12px}
   .grid1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:5mm;height:calc(297mm - 13mm - 10mm - 58px - 7mm - 128px - 5mm)}
   .col{display:flex;flex-direction:column;gap:5mm;min-height:0}
@@ -79,11 +79,11 @@
   .ov th.l{text-align:left}
   .ov .grp th{border-bottom:none;padding-bottom:4px;font-size:10.5px;color:var(--ink);text-align:center}
   .ov .grp th span{display:block;border-bottom:1px solid var(--light);padding-bottom:3px;margin:0 4px}
-  .ov td{font-size:12px;padding:0 5px;height:24.5px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+  .ov td{font-size:12px;padding:0 5px;height:29px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
   .ov td.l{text-align:left} .ov td.nr{color:var(--sec);width:26px}
   .ov tr.sec td{font-weight:700;font-size:12.5px;height:30px;border-bottom:1px solid var(--hair);padding-top:6px}
   .ov tr.sub td{font-weight:700;background:#F5F5F7;border-bottom:none}
-  .ov tr.tot td{font-weight:700;font-size:13.5px;border-top:1.6px solid var(--ink);border-bottom:none;height:32px}
+  .ov tr.tot td{font-weight:700;font-size:13.5px;border-bottom:none;height:34px}
   .ov td.bem{color:var(--sec);font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
   .ov .zero{color:var(--light)}
   .st{display:flex;align-items:center;gap:6px;justify-content:flex-start}
@@ -95,6 +95,32 @@
   .bar-print button{font:inherit;font-weight:600;background:#0A84FF;color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer}
   @media print{.bar-print{display:none}}
   .bar-hide .bar-print{display:none}
+.ov .kgc{width:46px;padding:0 10px 0 0;border-bottom:none;background:transparent;vertical-align:top}
+  .ov .kgv{writing-mode:vertical-rl;transform:rotate(180deg);height:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+           background:#F2F2F5;border-radius:12px;padding:12px 0;width:36px;margin:2px 0}
+  .ov td.kgc{height:1px;position:relative} .ov td.kgc .kgv{position:absolute;top:3px;bottom:3px;left:0;height:auto}
+  .ov .kgn{font-size:17px;font-weight:700;letter-spacing:-.2px;color:#1D1D1F}
+  .ov .kgt{font-size:11.5px;font-weight:600;color:#86868B;white-space:nowrap}
+  .ov tr.gapr td{height:12px;border:none;padding:0}
+.pill.o-red{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1px #FFD3CF;font-weight:500}
+  .pill.o-grn{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1px #C6EBCF;font-weight:500}
+  .pill.o-grey{background:transparent;color:var(--sec);box-shadow:inset 0 0 0 1px #C7C7CC;font-weight:500}
+  .ovh{margin:0 0 2px;padding:0 18px 0 10px} .ovh table{table-layout:fixed}
+  .ovcard{background:#fff;border-radius:var(--r);padding:6px 18px 6px 10px;margin-bottom:3.2mm;box-shadow:inset 0 0 0 0.6pt var(--frame)}
+  .ovcard table{table-layout:fixed}
+  .ovcard tr:last-child td{border-bottom:none}
+  .ovcard.tot{padding:4px 18px 4px 10px}
+  .ovcard .kgv{background:transparent;border-right:1px solid var(--hair);border-radius:0}
+.ov.zl{table-layout:fixed} .ov.zl td{font-size:11.5px;overflow:hidden;text-overflow:ellipsis} .ov.zl td.kgc{overflow:visible} .ov.zl td.bem{font-size:11px}
+  .zsum{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:2mm}
+  .mini{width:100%;border-collapse:collapse}
+  .mini th{font-size:10.5px;font-weight:600;color:var(--sec);text-align:right;padding:0 6px 6px;border-bottom:1.2px solid var(--ink)}
+  .mini th.l,.mini td.l{text-align:left;padding-left:0}
+  .mini td{font-size:12px;padding:7px 6px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+  .mini tr.t td{font-weight:700;border-top:1.4px solid var(--ink);border-bottom:none}
+.page.zc .ov.zl td{height:24px} .page.zc .ovcard{margin-bottom:2.4mm} .page.zc .mini td{padding:5px 6px}
+  .page.zc2 .ov.zl td{height:21px} .page.zc2 .ovcard{padding:3px 18px 3px 10px}
+.ovcard.short .ov.zl td{height:36px !important}
 </style>
 </head>
 <body>
@@ -126,6 +152,8 @@ async function start(){
   render(D);
 }
 function render(D){
+const de2 = v => (v==null||v==="")?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+const dz = v => Math.abs(v||0) < 0.005 ? `<span class="zero">–</span>` : de2(v);
 const de0 = v => (v==null||v==="")?"":Math.round(v).toLocaleString("de-DE");
 const eur = v => (v==null||v==="")?"–":de0(v)+" €";
 const sgn = v => v>0.5?"+":(v<-0.5?"−":"±");
@@ -136,15 +164,15 @@ const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">"
 function pillCls(pct, abw){
   if (pct!=null && pct>0.1) return "pill p-red";
   if (pct!=null && pct<-0.1) return "pill p-grn";
-  if (abw!=null && abw>0.5) return "t-red";
-  if (abw!=null && abw<-0.5) return "t-grn";
+  if (abw!=null && abw>0.5) return "pill o-red";
+  if (abw!=null && abw<-0.5) return "pill o-grn";
   return "t-grey";
 }
 function pillAbw(abw,pct){ return abw==null?"":`<span class="${pillCls(pct,abw)}">${abwTxt(abw)}</span>`; }
 function pillPct(abw,pct){ return pct==null?"":`<span class="${pillCls(pct,abw)}">${pctTxt(pct)}</span>`; }
 
 const T = D.rows.find(r=>r.type==="tot") || {};
-const footer = n => `<div class="foot"><span>Kostenübersicht · ${esc(D.proj)}</span><span>Stand ${esc(D.stand)} · Seite ${n} / 2</span></div>`;
+const footer = n => `<div class="foot"><span>Kostenübersicht · ${esc(D.proj)}</span><span>Stand ${esc(D.stand)} · Seite ${n} / __NP__</span></div>`;
 const head = (title) => `<div class="head"><div><h1>${title}</h1><div class="proj">${esc(D.proj)}</div></div>
   <div class="meta">Bauherr <b>${esc(D.bauherr)}</b><br>Stand <b>${esc(D.stand)}</b> · Kostenberechnung vom <b>${esc(D.kbdate)}</b><br>Alle Beträge in € brutto inkl. MwSt</div></div>`;
 
@@ -163,10 +191,13 @@ p1 += `<div class="kpis">
 
 // KG-Tabelle
 let kgt = `<table class="kg"><tr><th>Kostengruppe</th><th>Kostenrahmen</th><th>Kostenschätzung</th><th>Kostenberechnung</th><th>Beauftragt</th><th>Bezahlt</th><th>Prognose</th><th>Abweichung</th><th>in %</th></tr>`;
+let afterBW = false;
 D.kg.forEach((k,i)=>{
-  const cls = i===2?"s":(i===3?"gap":(i===4?"t":""));
+  const lab = String(k.label||"");
+  const cls = lab.startsWith("Bauwerk") ? "s" : lab.startsWith("Gesamt") ? "t" : (afterBW ? "gap" : "");
+  afterBW = lab.startsWith("Bauwerk");
   const c = x => (typeof x==="number" && Math.abs(x)>0.5) ? `<td>${de0(x)}</td>` : `<td class="dash">–</td>`;
-  kgt += `<tr class="${cls}"><td>${esc((k.label||"").replace(/\s{2,}/g,"  "))}</td>${c(k.kr)}${c(k.ks)}${c(k.kb)}${c(k.auftrag)}${c(k.bezahlt)}${c(k.prognose)}
+  kgt += `<tr class="${cls}"><td>${esc((k.label||"").replace(/\s{2,}/g,"  ").replace(/^(KG \d+)\s+Bauwerk\s*[–-]\s*/,"$1 ").replace(/^Gesamt \(alle Kostengruppen\)/,"Gesamt"))}</td>${c(k.kr)}${c(k.ks)}${c(k.kb)}${c(k.auftrag)}${c(k.bezahlt)}${c(k.prognose)}
      <td>${typeof k.abw==="number"?pillAbw(k.abw,typeof k.pct==="number"?k.pct:null):""}</td><td>${typeof k.pct==="number"?pillPct(k.abw,k.pct):""}</td></tr>`;
 });
 kgt += `</table>`;
@@ -233,7 +264,7 @@ D.dev.forEach(d=>{
 dv += `</div>`;
 
 p1 += `<div class="row2">
-    <div class="card"><div class="ch"><h2>Kosten nach Kostengruppen</h2><div class="legend"><span class="pill p-grn">Einsparung &gt; 10 %</span><span class="pill" style="background:#F2F2F5;color:#6E6E73">bis ±10 %</span><span class="pill p-red">Mehrkosten &gt; 10 %</span></div></div>${kgt}</div>
+    <div class="card"><div class="ch"><h2>Kosten nach Kostengruppen</h2><div class="legend"><span class="pill p-grn">Einsparung &gt; 10 %</span><span class="pill o-grey" style="color:#6E6E73;font-weight:600">bis ±10 %: Kontur</span><span class="pill p-red">Mehrkosten &gt; 10 %</span></div></div>${kgt}</div>
     <div class="card" style="display:flex;flex-direction:column"><div class="ch"><h2>Kostenentwicklung über die Kostenstufen</h2><span class="note">in % der KB · Fläche = Genauigkeit der Stufe</span></div>
       <div style="flex:1">${stageChart(640,262)}</div></div>
   </div>
@@ -244,30 +275,154 @@ ${footer(1)}`;
 const st = r => {
   const s=r.status||"–", f=Math.max(0,Math.min(1,r.stand||0));
   if(s==="abgerechnet") return `<span class="st"><span class="chip p-grn">abgerechnet</span></span>`;
-  if(s==="über Auftrag") return `<span class="st"><span class="chip p-red">über Auftrag</span></span>`;
+  if(s==="über Auftrag") return `<span class="st"><span class="bar"><i style="width:100%;background:var(--red)"></i></span><span style="color:var(--red);font-weight:600">${Math.round((r.stand||0)*100)} %</span></span>`;
   if(s==="laufend") return `<span class="st"><span class="bar"><i style="width:${Math.round(f*100)}%"></i></span><span class="sec">${Math.round(f*100)} %</span></span>`;
   return `<span class="zero">–</span>`;
 };
 const n = (v,z) => (v==null||v==="")?"":(Math.abs(v)<0.5?`<span class="zero">${z?"–":"0"}</span>`:de0(v));
-let ov = `<table class="ov"><tr class="grp"><th colspan="3"></th><th><span>Berechnung</span></th><th colspan="4"><span>Vergabe · Kostenanschlag</span></th>
+const COLG = `<colgroup><col style="width:52px"><col style="width:30px"><col style="width:168px"><col style="width:80px"><col style="width:84px"><col style="width:78px">
+  <col style="width:80px"><col style="width:72px"><col style="width:82px"><col style="width:74px"><col style="width:106px"><col style="width:80px"><col style="width:86px">
+  <col style="width:28px"><col style="width:102px"><col style="width:62px"><col></colgroup>`;
+let ov = `<div class="ovh"><table class="ov">${COLG}<tr class="grp"><th></th><th colspan="3"></th><th><span>Berechnung</span></th><th colspan="4"><span>Vergabe · Kostenanschlag</span></th>
   <th colspan="3"><span>Abrechnung</span></th><th colspan="4"><span>Prognose · Kostenfeststellung</span></th><th></th></tr>
-  <tr><th class="l">Nr.</th><th class="l">Gewerk</th><th class="l">Firma</th><th>Kosten-<br>berechnung</th><th>Bepreistes<br>LV</th><th>Auftrags-<br>summe</th><th>Nachträge<br>beauftragt</th><th>Auftrag<br>gesamt</th>
-  <th>Gezahlt</th><th class="l" style="padding-left:12px">Stand<br>Abrechnung</th><th>Noch offen<br>(Auftrag)</th><th>Prognose<br>Endkosten</th><th>SR</th><th>Abweichung<br>zur KB</th><th style="text-align:center">in %</th><th class="l">Bemerkung</th></tr>`;
-D.rows.forEach(r=>{
-  if(r.type==="sec"){ ov += `<tr class="sec"><td class="l" colspan="16">${esc(r.nr)}</td></tr>`; return; }
+  <tr><th class="kgc"></th><th class="l">Nr.</th><th class="l">Gewerk</th><th class="l">Firma</th><th>Kosten-<br>berechnung</th><th>Bepreistes<br>LV</th><th>Auftrags-<br>summe</th><th>Nachträge<br>beauftragt</th><th>Auftrag<br>gesamt</th>
+  <th>Gezahlt</th><th class="l" style="padding-left:12px">Stand<br>Abrechnung</th><th>Noch offen<br>(Auftrag)</th><th>Prognose<br>Endkosten</th><th>SR</th><th>Abweichung<br>zur KB</th><th style="text-align:center">in %</th><th class="l">Bemerkung</th></tr></table></div>`;
+// Abschnitte: jede Kostengruppe eine eigene Karte, senkrechte Beschriftung links
+const secs=[]; let cur=null;
+D.rows.forEach(r=>{ if(r.type==="sec"){ cur={title:r.nr, rows:[]}; secs.push(cur); } else if(r.type==="tot"){ secs.push({title:null, rows:[r]}); } else if(cur){ cur.rows.push(r); } });
+const row = (r) => {
   const lab = r.type==="g" ? `<td class="nr l">${esc(r.nr)}</td><td class="l">${esc(r.gewerk)}</td><td class="l sec">${esc(r.firma||"")}</td>`
-                           : `<td class="l" colspan="3">${esc(r.nr)}</td>`;
-  ov += `<tr class="${r.type}">${lab}<td>${n(r.kb,1)}</td><td>${n(r.lv,1)}</td><td>${n(r.auftrag,1)}</td><td>${n(r.na,1)}</td><td>${n(r.ages,1)}</td>
+                           : `<td class="l" colspan="3">${esc(r.type==="sub"?"Summe":r.nr)}</td>`;
+  return `${lab}<td>${n(r.kb,1)}</td><td>${n(r.lv,1)}</td><td>${n(r.auftrag,1)}</td><td>${n(r.na,1)}</td><td>${n(r.ages,1)}</td>
      <td>${n(r.bezahlt,1)}</td><td class="l" style="padding-left:12px">${r.type==="g"?st(r):(r.stand!=null?`<span class="sec">${Math.round(r.stand*100)} % bezahlt</span>`:"")}</td>
      <td>${n(r.offen,1)}</td><td style="font-weight:600">${n(r.prognose,1)}</td><td style="text-align:center;color:var(--grn)">${r.sr==="✓"?"✓":""}</td>
-     <td>${(r.kb||r.prognose)?pillAbw(r.abw,r.pct):""}</td><td style="text-align:center">${(r.kb||r.prognose)?pillPct(r.abw,r.pct):""}</td><td class="l bem">${esc(r.bem||"")}</td></tr>`;
+     <td>${(r.kb||r.prognose)?pillAbw(r.abw,r.pct):""}</td><td style="text-align:center">${(r.kb||r.prognose)?pillPct(r.abw,r.pct):""}</td><td class="l bem">${esc(r.bem||"")}</td>`;
+};
+secs.forEach((s,si)=>{
+  if(!s.title){ ov += `<div class="ovcard tot"><table class="ov">${COLG}<tr class="tot"><td class="kgc"></td>${row(s.rows[0])}</tr></table></div>`; return; }
+  const m = String(s.title).match(/KG\s*(\d{3})\s*(.*)$/) || [null, "", s.title];
+  const name = (m[2]||"").replace(/^Bauwerk\s*[–-]\s*/,"");
+  ov += `<div class="ovcard"><table class="ov">${COLG}`;
+  s.rows.forEach((r,i)=>{
+    const room = s.rows.length * 31 - 24, need = 62 + name.length * 6.6;
+    const sub = name && room >= need ? `<span class="kgt">${esc(name)}</span>` : "";
+    const kgc = i===0 ? `<td class="kgc" rowspan="${s.rows.length}"><div class="kgv"><span class="kgn">KG ${m[1]}</span>${sub}</div></td>` : "";
+    ov += `<tr class="${r.type}">${kgc}${row(r)}</tr>`;
+  });
+  ov += `</table></div>`;
 });
-ov += `</table>`;
-let p2 = head("Übersicht Gewerke") + `<div class="card" style="padding:14px 18px 16px">${ov}
-  <div class="notes">Prognose = Auftrag gesamt + angemeldete Nachträge + erwartete Mehr-/Minderungen, mindestens bereits gezahlt. Ohne Auftrag: bepreistes LV, sonst Kostenberechnung. Nach Schlussrechnung (SR ✓): gezahlter Betrag.<br>
-  Abweichung zur Kostenberechnung: farbig hinterlegt = mehr als 10 % (grün Einsparung, rot Mehrkosten), bis 10 % nur farbige Zahl.</div></div>${footer(2)}`;
+let p2 = head("Übersicht Gewerke") + `<div style="padding:0">${ov}
+  <div class="notes" style="margin-top:2px">Prognose = Auftrag gesamt + angemeldete Nachträge + erwartete Mehr-/Minderungen, mindestens bereits gezahlt. Ohne Auftrag: bepreistes LV, sonst Kostenberechnung. Nach Schlussrechnung (SR ✓): gezahlter Betrag.<br>
+  Abweichung zur Kostenberechnung: farbig gefüllt = mehr als 10 % (grün Einsparung, rot Mehrkosten), farbige Kontur = bis 10 %.</div></div>${footer(2)}`;
 
-document.getElementById("root").innerHTML = `<section class="page">${p1}</section><section class="page">${p2}</section>`;
+/* ---------------- Seite 3 ff.: Zahlungsliste */
+const ZL = D.zl || [];
+const pages3 = [];
+if (ZL.length) {
+  const d2 = s => s ? String(s).replace(/\.(\d{2})(\d{2})$/, ".$2") : "";
+  const ZCOL = `<colgroup><col style="width:52px"><col style="width:28px"><col style="width:150px"><col style="width:150px"><col>
+    <col style="width:78px"><col style="width:66px"><col style="width:66px"><col style="width:66px"><col style="width:96px"><col style="width:70px">
+    <col style="width:96px"><col style="width:84px"><col style="width:96px"><col style="width:56px"><col style="width:84px"><col style="width:28px"></colgroup>`;
+  const zhead = `<div class="ovh"><table class="ov zl">${ZCOL}<tr><th class="kgc"></th><th class="l">Nr.</th><th class="l">Firma</th><th class="l">Gewerk</th><th class="l">für geleistete Arbeiten</th>
+    <th class="l">Rechnung<br>Nr.</th><th class="l">Rechnungs-<br>datum</th><th class="l">Eingang<br>Büro</th><th class="l">weiter-<br>geleitet</th><th>Rechnungs-<br>betrag</th><th>Skonto /<br>Einbehalt</th>
+    <th>Zahlbetrag</th><th>nicht zuwen-<br>dungsfähig</th><th>zuwendungs-<br>fähig</th><th style="text-align:center">Antrag</th><th class="l">angewiesen</th><th>SR</th></tr></table></div>`;
+  const zrow = (z, i) => `<td class="nr l">${i}</td><td class="l">${esc(z.firma||"")}</td><td class="l sec">${esc(z.gewerk||"")}</td><td class="l bem" style="max-width:none">${esc(z.leistung||"")}</td>
+    <td class="l sec">${esc(z.renr||"")}</td><td class="l">${d2(z.redat)}</td><td class="l sec">${d2(z.eingang)}</td><td class="l sec">${d2(z.weiter)}</td>
+    <td>${de2(z.betrag)}</td><td class="sec">${z.skonto?de2(z.skonto):"–"}</td><td style="font-weight:600">${de2(z.zahl)}</td>
+    <td class="sec">${z.nzf?de2(z.nzf):"–"}</td><td>${de2(z.zf)}</td>
+    <td style="text-align:center">${z.antrag!=null?`<span class="pill p-blue" style="padding:2px 8px">${esc(z.antrag)}</span>`:`<span class="zero">–</span>`}</td>
+    <td class="l">${z.angew?`<span class="t-grn" style="font-weight:600">✓ ${d2(z.angew)}</span>`:`<span class="zero">offen</span>`}</td>
+    <td style="text-align:center;color:var(--grn)">${z.sr?"✓":""}</td>`;
+  // nach KG gruppieren
+  const groups = []; ZL.forEach(z => { const k = z.kg || 999; let g = groups.find(x => x.kg === k); if (!g) { g = {kg: k, rows: []}; groups.push(g); } g.rows.push(z); });
+  const kgName = k => ({100:"Grundstück",200:"Vorbereitende Maßnahmen",300:"Baukonstruktionen",400:"Technische Anlagen",500:"Außenanlagen und Freiflächen",
+                        600:"Ausstattung und Kunstwerke",700:"Baunebenkosten",800:"Finanzierung"})[k] || "ohne Kostengruppe";
+  const sum = (a, f) => a.reduce((s, z) => s + (z[f] || 0), 0);
+  // Seiten füllen: Platz in "Zeilen" (Kopf, Karten-Overhead, Summenblock)
+  const CAP = 40, CAP_LAST = 30;
+  let cur = [], used = 0;
+  const flush = () => { pages3.push(cur); cur = []; used = 0; };
+  groups.forEach(g => {
+    let rest = g.rows.slice(), part = 0;
+    while (rest.length) {
+      const room = CAP - used - 1.6;
+      if (room < 3) { flush(); continue; }
+      const take = rest.splice(0, Math.floor(room));
+      cur.push({kg: g.kg, rows: take, start: g.rows.length - rest.length - take.length, last: rest.length === 0, all: g.rows, part: part++});
+      used += take.length + 1.6 + (rest.length === 0 ? 1 : 0);
+      if (rest.length) flush();
+    }
+  });
+  const needSummaryPage = used > CAP_LAST;
+  if (cur.length) flush();
+  if (needSummaryPage) pages3.push([]);
+  const antr = [...new Set(ZL.map(z => z.antrag).filter(a => a != null))].sort((a, b) => (+a) - (+b));
+  const summary = `<div class="zsum">
+    <div class="card"><h2 style="margin-bottom:10px">Summen je Kostengruppe</h2><table class="mini"><tr><th class="l">Kostengruppe</th><th>Rechnungen</th><th>Zahlbetrag</th><th>zuwendungsfähig</th></tr>
+      ${groups.map(g => `<tr><td class="l">${g.kg===999?"ohne KG":"KG "+g.kg+"  "+kgName(g.kg)}</td><td>${g.rows.length}</td><td>${de2(sum(g.rows,"zahl"))}</td><td>${de2(sum(g.rows,"zf"))}</td></tr>`).join("")}
+      <tr class="t"><td class="l">Gesamt</td><td>${ZL.length}</td><td>${de2(sum(ZL,"zahl"))}</td><td>${de2(sum(ZL,"zf"))}</td></tr></table></div>
+    <div class="card"><h2 style="margin-bottom:10px">Summen je Auszahlungsantrag</h2><table class="mini"><tr><th class="l">Antrag</th><th>Rechnungen</th><th>Zahlbetrag</th><th>zuwendungsfähig</th></tr>
+      ${antr.map(a => { const r = ZL.filter(z => z.antrag == a); return `<tr><td class="l"><span class="pill p-blue" style="padding:2px 8px">${esc(a)}</span> &nbsp;Antrag ${esc(a)}</td><td>${r.length}</td><td>${de2(sum(r,"zahl"))}</td><td>${de2(sum(r,"zf"))}</td></tr>`; }).join("")}
+      ${(() => { const r = ZL.filter(z => z.antrag == null); return r.length ? `<tr><td class="l sec">noch keinem Antrag zugeordnet</td><td class="sec">${r.length}</td><td class="sec">${de2(sum(r,"zahl"))}</td><td class="sec">${de2(sum(r,"zf"))}</td></tr>` : ""; })()}
+      </table></div></div>`;
+  pages3.forEach((pg, pi) => {
+    let h = head(pi === 0 ? "Zahlungsliste" : "Zahlungsliste (Fortsetzung)") + zhead;
+    pg.forEach(c => {
+      const n = c.rows.length;
+      const room = n * 31 - 24, nm = kgName(c.kg), need = 62 + nm.length * 6.6;
+      const sub = room >= need ? `<span class="kgt">${esc(nm)}</span>` : "";
+      h += `<div class="ovcard${n + (c.last ? 1 : 0) < 3 ? " short" : ""}"><table class="ov zl">${ZCOL}`;
+      c.rows.forEach((z, i) => {
+        const kgc = i === 0 ? `<td class="kgc" rowspan="${n + (c.last ? 1 : 0)}"><div class="kgv"><span class="kgn">${c.kg===999?"–":"KG "+c.kg}</span>${sub}</div></td>` : "";
+        h += `<tr class="g">${kgc}${zrow(z, c.start + i + 1)}</tr>`;
+      });
+      if (c.last) h += `<tr class="sub"><td class="l" colspan="8">Summe ${c.kg===999?"ohne KG":"KG "+c.kg}</td><td>${de2(sum(c.all,"betrag"))}</td><td>${dz(sum(c.all,"skonto"))}</td>
+          <td>${de2(sum(c.all,"zahl"))}</td><td>${dz(sum(c.all,"nzf"))}</td><td>${de2(sum(c.all,"zf"))}</td><td colspan="3"></td></tr>`;
+      h += `</table></div>`;
+    });
+    if (pi === pages3.length - 1) {
+      h += `<div class="ovcard tot"><table class="ov zl">${ZCOL}<tr class="tot"><td class="kgc"></td><td class="l" colspan="8">Gesamt alle Rechnungen</td><td>${de2(sum(ZL,"betrag"))}</td><td>${dz(sum(ZL,"skonto"))}</td>
+          <td>${de2(sum(ZL,"zahl"))}</td><td>${dz(sum(ZL,"nzf"))}</td><td>${de2(sum(ZL,"zf"))}</td><td colspan="3"></td></tr></table></div>` + summary;
+    }
+    pages3[pi] = h;
+  });
+}
+const NP = 2 + pages3.length;
+const all = [p1, p2].concat(pages3).map((p, i) => `<section class="page">${p.replace("__FOOT__", "")}${i >= 2 ? footer(i + 1) : ""}</section>`).join("").replace(/__NP__/g, NP);
+document.getElementById("root").innerHTML = all;
+/* Kostengruppen-Tabelle in ihre Karte einpassen: erst Schrift/Abstände verkleinern, nur notfalls KG-Namen umbrechen */
+(() => {
+  const tb = document.querySelector("table.kg"); if (!tb) return;
+  const card = tb.closest(".card"); const avail = () => card.clientWidth - 40;
+  let fs = 12, pd = 4;
+  while (tb.scrollWidth > avail() && fs > 10.5) {
+    fs -= 0.25; pd = Math.max(2, pd - 0.25);
+    tb.querySelectorAll("td").forEach((c, i) => { c.style.fontSize = fs + "px"; if (c.cellIndex > 0) c.style.paddingLeft = c.style.paddingRight = pd + "px"; });
+    tb.querySelectorAll(".pill").forEach(p => p.style.fontSize = (fs - 0.5) + "px");
+  }
+  if (tb.scrollWidth > avail()) tb.querySelectorAll("tr td:first-child").forEach(c => c.style.whiteSpace = "normal");
+})();
+/* Summenblock auf eigene Seite, falls die letzte Zahlungslisten-Seite überläuft */
+(() => {
+  const z = document.querySelector(".zsum"); if (!z) return;
+  const pg = z.closest(".page"), ft = pg.querySelector(".foot");
+  const fits = () => z.getBoundingClientRect().bottom <= ft.getBoundingClientRect().top - 8;
+  if (fits()) return;
+  pg.classList.add("zc"); if (fits()) return;
+  pg.classList.add("zc2"); if (fits()) return;
+  pg.classList.remove("zc", "zc2");
+  const np = document.createElement("section"); np.className = "page";
+  np.innerHTML = head("Zahlungsliste – Summen");
+  pg.after(np); np.appendChild(z); z.style.marginTop = "4mm";
+  const f2 = ft.cloneNode(true); np.appendChild(f2);
+  const n = document.querySelectorAll(".page").length;
+  document.querySelectorAll(".page .foot span:last-child").forEach((s, i) => s.textContent = s.textContent.replace(/Seite \d+ \/ \d+/, `Seite ${i + 1} / ${n}`));
+})();
+  // Übersicht: Zeilenhöhe verkleinern, falls viele Gewerke nicht auf die Seite passen
+  const pg2 = document.querySelectorAll(".page")[1];
+  for (let hgt = 29; hgt >= 19 && pg2.scrollHeight > pg2.clientHeight + 1; hgt -= 1)
+    pg2.querySelectorAll(".ov td").forEach(td => { if (!td.classList.contains("kgc")) td.style.height = hgt + "px"; });
+  pg2.querySelectorAll(".kgv").forEach(v => { const s = v.querySelector(".kgt"); if (s && v.scrollHeight > v.clientHeight + 1) s.remove(); });
 }
 start();
 </script>
