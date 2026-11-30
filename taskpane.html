@@ -29,13 +29,22 @@
 </head>
 <body>
 <h1>Kostenbericht</h1>
-<div class="sub">Cockpit und Übersicht als PDF · A3 quer</div>
+<div class="sub">Bericht als PDF · A3 quer  ·  Kostenrahmen · A4 hoch</div>
 
 <div class="card">
   <div style="font-size:12px;color:var(--sec)">Geöffnete Kostenübersicht</div>
   <div class="proj" id="proj">–</div>
   <div style="margin-top:12px"><button class="primary" id="go" disabled>Bericht erstellen</button></div>
+  <div style="margin-top:8px"><button class="secondary" id="gokr" disabled>Kostenrahmen erstellen (A4)</button></div>
   <div id="status">Wird geladen …</div>
+</div>
+
+<div class="card">
+  <div style="font-size:12px;color:var(--sec)">Stand festhalten</div>
+  <label style="display:flex;gap:8px;align-items:center;font-size:12.5px;margin-top:8px">
+    <input type="checkbox" id="freezeWithReport"> beim Bericht erstellen automatisch einfrieren</label>
+  <button class="secondary" id="freeze" style="margin-top:10px" disabled>Stand jetzt einfrieren</button>
+  <div class="hint" id="fstatus">Schreibt Kostenberechnung, Beauftragt, Bezahlt, Prognose und Vergabestand mit Datum als feste Werte in das Blatt „Verlauf“. Gibt es zum Datum schon eine Zeile, wird sie aktualisiert.</div>
 </div>
 
 <div class="card" id="out" style="display:none">
@@ -55,7 +64,7 @@ function status(t, err){ $("status").textContent = t; $("status").className = er
 async function readWorkbook(){
   return Excel.run(async ctx => {
     const ws = ctx.workbook.worksheets;
-    const need = ["Cockpit", "Übersicht", "_Cockpit"];
+    const need = ["Cockpit", "_Übersicht", "_Cockpit"];
     const items = need.map(n => ws.getItemOrNullObject(n));
     items.forEach(i => i.load("isNullObject"));
     await ctx.sync();
@@ -63,23 +72,51 @@ async function readWorkbook(){
     if (missing.length) throw new Error("Diese Datei ist keine Kostenübersicht (Blatt fehlt: " + missing.join(", ") + ").");
     const [cp, ov, hs] = items;
     const r = {
-      meta: cp.getRange("B3:X33"),
-      kg: cp.getRange("B13:V17"), ov: ov.getRange("A8:R220"), h1: hs.getRange("B1:B11"), st: hs.getRange("I20:O24"),
+      meta: cp.getRange("B3:X36"),
+      kg: cp.getRange("B13:N20"), ov: ov.getRange("A8:R220"), h1: hs.getRange("B1:B11"), st: hs.getRange("I20:O24"),
       path: hs.getRange("A20:F143"), fut: hs.getRange("Q20:T22"), ph: hs.getRange("Y20:AA21"), dev: hs.getRange("AD41:AJ56")
     };
+    const zs = ws.getItemOrNullObject("Zahlungen"); zs.load("isNullObject"); await ctx.sync();
+    if (!zs.isNullObject) { r.zl = zs.getRange("A6:U155"); r.zl.load("values"); }
     r.meta.load("text,values");
     for (const k of ["kg", "ov", "h1", "st", "path", "fut", "ph", "dev"]) r[k].load("values");
     await ctx.sync();
-    const T = r.meta.text, V = r.meta.values;          // B3:X33 -> Zeile 0 = Excel-Zeile 3, Spalte 0 = B
+    const T = r.meta.text, V = r.meta.values;          // B3:X36 -> Zeile 0 = Excel-Zeile 3, Spalte 0 = B
     const R = {
-      meta: { proj: V[0][0], bauherr: V[0][9], stand: T[0][19], kbdate: T[1][9], devnote: T[30][22] },
+      meta: { proj: V[0][0], bauherr: V[0][9], stand: T[0][19], kbdate: T[1][9], devnote: T[20][22] },
       kg: r.kg.values, ov: r.ov.values, h1: r.h1.values, st: r.st.values, path: r.path.values,
-      fut: r.fut.values, ph: r.ph.values, dev: r.dev.values
+      fut: r.fut.values, ph: r.ph.values, dev: r.dev.values, zl: r.zl ? r.zl.values : []
     };
     return R;
   });
 }
 
+async function freezeStand(){
+  $("freeze").disabled = true;
+  try {
+    const msg = await Excel.run(async ctx => {
+      const ws = ctx.workbook.worksheets.getItemOrNullObject("Verlauf"); ws.load("isNullObject"); await ctx.sync();
+      if (ws.isNullObject) throw new Error("Blatt „Verlauf“ nicht gefunden.");
+      const cur = ws.getRange("A3:F3"), col = ws.getRange("A6:A125");
+      cur.load("values"); col.load("values"); await ctx.sync();
+      const v = cur.values[0];
+      if (typeof v[0] !== "number") throw new Error("Stichtag im Verlauf (A3) fehlt.");
+      const day = Math.floor(v[0]);
+      let idx = col.values.findIndex(r => typeof r[0] === "number" && Math.floor(r[0]) === day), upd = idx >= 0;
+      if (!upd) idx = col.values.findIndex(r => r[0] === "" || r[0] === null);
+      if (idx < 0) throw new Error("Im Verlauf ist keine freie Zeile mehr.");
+      const row = 6 + idx;
+      ws.getRange(`A${row}:F${row}`).values = [[day, v[1], v[2], v[3], v[4], v[5]]];
+      const bem = ws.getRange(`H${row}`); bem.load("values"); await ctx.sync();
+      if (!bem.values[0][0]) bem.values = [["Stand eingefroren"]];
+      await ctx.sync();
+      const d = new Date(Date.UTC(1899, 11, 30) + day * 864e5);
+      return `Stand vom ${String(d.getUTCDate()).padStart(2,"0")}.${String(d.getUTCMonth()+1).padStart(2,"0")}.${d.getUTCFullYear()} ${upd ? "aktualisiert" : "eingefroren"} (Verlauf, Zeile ${row}).`;
+    });
+    $("fstatus").textContent = "✓ " + msg; $("fstatus").style.color = "var(--grn, #248A3D)";
+  } catch (e) { $("fstatus").textContent = e.message || String(e); $("fstatus").style.color = "#D70015"; }
+  $("freeze").disabled = false;
+}
 async function create(){
   $("go").disabled = true; status("Daten werden gelesen …");
   try {
@@ -88,17 +125,43 @@ async function create(){
     $("proj").textContent = D.proj || "(ohne Projektname)";
     const hash = await encodeData(D);
     reportUrl = new URL("bericht.html", location.href).href + "#" + hash;
+    prevMode = "a3";
     $("frame").src = new URL("bericht.html?vorschau", location.href).href + "#" + hash;
     $("out").style.display = "block"; $("prev").style.display = "block"; fitPreview();
     $("link").value = reportUrl;
     status("Bericht erstellt – Stand " + (D.stand || "") + ".");
+    if ($("freezeWithReport").checked) await freezeStand();
   } catch (e) {
     status(e.message || String(e), true);
   }
   $("go").disabled = false;
 }
+let prevMode = "a3";
 function fitPreview(){
-  const w = $("prev").clientWidth; $("frame").style.transform = `scale(${w / 1587})`;
+  const pw = prevMode === "a4" ? 794 : 1587, ph = prevMode === "a4" ? 1123 : 1123;
+  const w = $("prev").clientWidth;
+  $("frame").style.width = pw + "px"; $("frame").style.height = ph + "px";
+  $("prev").style.aspectRatio = pw + "/" + ph;
+  $("frame").style.transform = `scale(${w / pw})`;
+}
+async function createKR(){
+  $("gokr").disabled = true; status("Kostenrahmen wird gelesen …");
+  try {
+    const D = await Excel.run(async ctx => {
+      const s = ctx.workbook.worksheets.getItemOrNullObject("Kostenrahmen"); s.load("isNullObject"); await ctx.sync();
+      if (s.isNullObject) throw new Error("Blatt „Kostenrahmen“ fehlt – bitte die neue Vorlage verwenden.");
+      const r = s.getRange("R1:Y37"); r.load("values,text"); await ctx.sync();
+      return buildKR(r.values, r.text);
+    });
+    const hash = await encodeData(D);
+    reportUrl = new URL("bericht.html", location.href).href + "#" + hash;
+    prevMode = "a4";
+    $("frame").src = new URL("bericht.html?vorschau", location.href).href + "#" + hash;
+    $("out").style.display = "block"; $("prev").style.display = "block"; fitPreview();
+    $("link").value = reportUrl;
+    status("Kostenrahmen erstellt.");
+  } catch (e) { status(e.message || String(e), true); }
+  $("gokr").disabled = false;
 }
 window.addEventListener("resize", fitPreview);
 
@@ -118,8 +181,10 @@ async function copyLink(){
 
 Office.onReady(async info => {
   if (info.host !== Office.HostType.Excel) { status("Dieses Add-in läuft nur in Excel.", true); return; }
-  $("go").onclick = create; $("open").onclick = openReport; $("copy").onclick = copyLink;
-  $("go").disabled = false;
+  $("go").onclick = create; $("open").onclick = openReport; $("copy").onclick = copyLink; $("freeze").onclick = freezeStand; $("gokr").onclick = createKR;
+  $("go").disabled = false; $("freeze").disabled = false; $("gokr").disabled = false;
+  try { $("freezeWithReport").checked = localStorage.getItem("kb_freeze") === "1"; } catch (e) {}
+  $("freezeWithReport").onchange = () => { try { localStorage.setItem("kb_freeze", $("freezeWithReport").checked ? "1" : "0"); } catch (e) {} };
   try {
     await Excel.run(async ctx => {
       const c = ctx.workbook.worksheets.getItemOrNullObject("Cockpit"); c.load("isNullObject"); await ctx.sync();

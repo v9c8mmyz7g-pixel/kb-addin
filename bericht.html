@@ -121,6 +121,24 @@
 .page.zc .ov.zl td{height:24px} .page.zc .ovcard{margin-bottom:2.4mm} .page.zc .mini td{padding:5px 6px}
   .page.zc2 .ov.zl td{height:21px} .page.zc2 .ovcard{padding:3px 18px 3px 10px}
 .ovcard.short .ov.zl td{height:36px !important}
+.page.a4{--ks:1}
+  .page.a4 .head{margin-bottom:calc(6mm*var(--ks))} .page.a4 .head h1{font-size:30px} .page.a4 .head .sub{font-size:10px;color:var(--sec);margin-top:3px}
+  .kcard{margin-bottom:calc(4.5mm*var(--ks));padding:calc(12px*var(--ks)) 16px}
+  .kcard h2{font-size:14px} .kcard .note{font-size:9.5px}
+  .kt{width:100%;border-collapse:collapse}
+  .kt th{font-size:9px;font-weight:600;color:var(--sec);text-align:right;padding:0 5px 5px;border-bottom:1.2px solid var(--ink);white-space:nowrap}
+  .kt td{font-size:10.5px;padding:calc(6px*var(--ks)) 5px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+  .kt .l{text-align:left} .kt .c{text-align:center} .kt td.b{font-weight:700} .kt td.sec{color:var(--sec)}
+  .kt tr.t td{font-weight:700;border-top:1.2px solid var(--ink);border-bottom:none}
+  .kt.res tr.t td{border-bottom:1.6px solid var(--ink);font-size:11.5px}
+  .kt tr.n td{color:var(--sec)} .kt tr.off td{color:var(--light)}
+  .ktag{display:inline-block;min-width:18px;padding:1px 5px;border-radius:5px;font-weight:700;font-size:10px}
+  .knote{font-size:8.5px;color:var(--sec);margin-top:6px}
+  .tiles{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr 14px 1fr;align-items:center;gap:4px}
+  .tile{border-radius:10px;box-shadow:inset 0 0 0 0.6pt var(--frame);padding:9px 11px}
+  .tile .tl{font-size:9px;font-weight:600;color:var(--sec)} .tile .tv{font-size:17px;font-weight:700;margin:3px 0} .tile .ts{font-size:8.5px;color:var(--sec)}
+  .tile.res{box-shadow:inset 0 0 0 1pt var(--blue)} .tile.res .tl,.tile.res .tv{color:var(--blue)}
+  .arr{text-align:center;color:var(--light);font-size:20px}
 </style>
 </head>
 <body>
@@ -149,8 +167,61 @@ async function start(){
   }
   if (!D) { document.getElementById("root").innerHTML = '<p style="padding:40px;font-size:16px">Keine Daten – diese Seite wird vom Excel-Add-in „Kostenbericht“ geöffnet.</p>'; return; }
   document.title = "Kostenübersicht – " + (D.proj || "Bericht");
+  if (D.mode === "kr") { document.title = "Kostenrahmen – " + (D.kr.proj || ""); renderKR(D); return; }
   render(D);
 }
+/* ---------------- Kostenrahmen (A4 hoch) */
+function renderKR(D){
+  const K = D.kr;
+  const st = document.createElement("style");
+  st.textContent = "@page{size:210mm 297mm;margin:0} .page.a4{width:210mm;height:297mm;padding:12mm 12mm 10mm}";
+  document.head.appendChild(st);
+  document.getElementById("pbar").querySelector("span").innerHTML = "<b>Kostenrahmen</b> · zum Speichern: Drucken → „Als PDF sichern“, Format A4 hoch, Ränder „Keine“";
+  const de0 = v => (v==null||v==="")?"":Math.round(v).toLocaleString("de-DE");
+  const de1 = v => (v==null||v==="")?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
+  const de3 = v => (v==null||v==="")?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:3,maximumFractionDigits:3});
+  const eur = v => (v==null||v==="")?"–":de0(v)+" €";
+  const pc = (v,d=0) => (v==null||v==="")?"":(Number(v)*100).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+" %";
+  const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const TC = {1:"#0A84FF",2:"#BF5AF2",3:"#FF9F0A"};
+  const tag = t => t==null||t===""?"":`<span class="ktag" style="color:${TC[t]||"#86868B"};box-shadow:inset 0 0 0 1px ${TC[t]||"#C7C7CC"}">${esc(t)}</span>`;
+  const parts = K.parts.filter(p => p.name || p.bri || p.bgf || p.nuf);
+  const src = K.src.filter(s => s.name || s.bri || s.bgf || s.nuf);
+  const zus = K.zus.filter(z => z.pos);
+  const A = K.adj;
+  let h = `<div class="head"><div><h1>Kostenrahmen</h1><div class="proj">${esc(K.proj)}</div>
+      <div class="sub">nach DIN 276 · Kennwertverfahren · Bauwerkskosten KG 300 + 400 gemeinsam</div></div>
+    <div class="meta">${K.bauherr?`Bauherr <b>${esc(K.bauherr)}</b><br>`:""}Stand <b>${esc(K.stand)}</b><br>${K.basis==="netto"?"Kennwerte netto – Ergebnis brutto umgerechnet":"Beträge brutto inkl. MwSt"}</div></div>`;
+  h += `<div class="card kcard"><div class="ch"><h2>Gebäudeteile und Bezugsgrößen</h2><span class="note">Kennwerte ${esc(K.basis||"brutto")}</span></div>
+    <table class="kt"><tr><th class="c">Teil</th><th class="l">Bezeichnung</th><th>BRI m³</th><th>BGF m²</th><th>NUF m²</th><th>Anteil BGF</th><th>Kosten Teil</th></tr>
+    ${parts.map(p=>`<tr><td class="c">${tag(p.teil)}</td><td class="l">${esc(p.name)}</td><td>${de1(p.bri)}</td><td>${de1(p.bgf)}</td><td>${de1(p.nuf)}</td><td class="sec">${pc(p.anteil)}</td><td class="b">${eur(p.kosten)}</td></tr>`).join("")}
+    <tr class="t"><td></td><td class="l">Summe</td><td>${de1(K.sum.bri)}</td><td>${de1(K.sum.bgf)}</td><td>${de1(K.sum.nuf)}</td><td></td><td>${eur(K.sum.kosten)}</td></tr></table>
+    <div class="knote">MwSt-Satz ${pc(K.mwst)} (Blatt KB)</div></div>`;
+  h += `<div class="card kcard"><div class="ch"><h2>Vergleichswerte</h2><span class="note">„nein“ = nicht im Mittel</span></div>
+    <table class="kt"><tr><th class="c">Teil</th><th class="l">Quelle / Vergleichsobjekt</th><th>€/m³ BRI</th><th>€/m² BGF</th><th>€/m² NUF</th><th>Kosten Teil</th><th class="c">nutzen</th></tr>
+    ${src.map(s=>`<tr class="${s.nutzen==="nein"?"off":""}"><td class="c">${tag(s.teil)}</td><td class="l">${esc(s.name)}</td><td>${de0(s.bri)}</td><td>${de0(s.bgf)}</td><td>${de0(s.nuf)}</td><td class="b">${eur(s.kosten)}</td><td class="c">${esc(s.nutzen)}</td></tr>`).join("")}</table>
+    <div class="knote">Kosten Teil = Mittel aus BRI-, BGF- und NUF-Ansatz mit den Flächen des zugeordneten Gebäudeteils.</div></div>`;
+  h += `<div class="card kcard"><div class="ch"><h2>Anpassung an Zeitpunkt und Region</h2></div><div class="tiles">
+    <div class="tile"><div class="tl">Summe Gebäudeteile</div><div class="tv">${de0(A.mean)}</div><div class="ts">Mittel je Teil, summiert</div></div><div class="arr">›</div>
+    <div class="tile"><div class="tl">Baupreisindex</div><div class="tv">× ${de3(A.bpi)}</div><div class="ts">${de1(A.bpiA)} / ${de1(A.bpiB)}</div></div><div class="arr">›</div>
+    <div class="tile"><div class="tl">Regionalfaktor</div><div class="tv">× ${de3(A.regf)}</div><div class="ts">${A.region?de3(A.region)+" · ":""}BKI-Karte</div></div><div class="arr">›</div>
+    <div class="tile res"><div class="tl">aufgerundet</div><div class="tv">${eur(A.result)}</div><div class="ts">auf ${de0(A.rnd)} €</div></div></div></div>`;
+  h += `<div class="card kcard"><div class="ch"><h2>Zuschläge und weitere Kostengruppen</h2></div>
+    <table class="kt"><tr><th class="l">Position</th><th class="l">Zuordnung</th><th>pauschal €</th><th>% Bauwerk</th><th class="l">Bemerkung</th><th>Betrag</th></tr>
+    ${zus.map(z=>`<tr><td class="l">${esc(z.pos)}</td><td class="l b">${esc(z.zu)}</td><td>${de0(z.pausch)}</td><td>${z.pct?pc(z.pct,1):""}</td><td class="l sec">${esc(z.bem)}</td><td>${eur(z.betrag)}</td></tr>`).join("")}</table>
+    <div class="knote">% Bauwerk = Bauwerkskosten aus Kennwerten + pauschale Zuschläge KG 300+400. Beträge in derselben Basis (brutto/netto) wie die Kennwerte.</div></div>`;
+  h += `<div class="card kcard"><div class="ch"><h2>Kostenrahmen</h2></div>
+    <table class="kt res"><tr><th class="l">Kostengruppe</th><th>netto</th><th>brutto</th><th>€/m² BGF</th></tr>
+    ${K.res.map((r,i)=>`<tr class="${i===2?"t":i===3?"n":""}"><td class="l">${esc(r.label)}</td><td>${eur(r.netto)}</td><td class="${i<3?"b":""}">${eur(r.brutto)}</td><td class="sec">${de0(r.m2)}</td></tr>`).join("")}</table>
+    <div class="knote">Genauigkeit Kostenrahmen üblicherweise ±30 %. Grundlage: Kostenkennwerte der genannten Quellen, angepasst über Baupreisindex und Regionalfaktor.</div></div>`;
+  h += `<div class="foot"><span>Kostenrahmen · ${esc(K.proj)}</span><span>Stand ${esc(K.stand)}</span></div>`;
+  document.getElementById("root").innerHTML = `<section class="page a4">${h}</section>`;
+  /* zu lang? etwas enger setzen */
+  const pg = document.querySelector(".page.a4"), ft = pg.querySelector(".foot");
+  const last = [...pg.querySelectorAll(".kcard")].pop();
+  let s = 1; while (last.getBoundingClientRect().bottom > ft.getBoundingClientRect().top - 6 && s > 0.7) { s -= 0.03; pg.style.setProperty("--ks", s); }
+}
+
 function render(D){
 const de2 = v => (v==null||v==="")?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
 const dz = v => Math.abs(v||0) < 0.005 ? `<span class="zero">–</span>` : de2(v);
