@@ -52,10 +52,10 @@ function buildData(R) {
   D.phases = R.ph.map(r => ({ x: num(r[0]), label: val(r[2]) }));
   D.dev = R.dev.filter(r => val(r[2])).map(r => ({ type: r[2], name: val(r[3]), abw: num(r[4]), pct: num(r[5]), bem: val(r[6]) }));
   // Zahlungsliste (bereits nach KG und Datum sortiert)
-  D.zl = (R.zl || []).filter(r => num(r[9]) !== null || val(r[2]) || val(r[3])).filter(r => val(r[19]) !== null).map(r => ({
-    kg: num(r[20]), firma: val(r[2]), gewerk: val(r[3]), leistung: val(r[4]), renr: val(r[5]), redat: dat(r[6]), eingang: dat(r[7]),
-    weiter: dat(r[8]), betrag: num(r[9]), skonto: num(r[10]), zahl: num(r[11]), nzf: num(r[12]), zf: num(r[13]), antrag: val(r[14]),
-    angew: dat(r[15]), sr: r[16] === "✓" }));
+  D.zl = (R.zl || []).filter(r => val(r[19]) !== null).map(r => ({
+    kg: num(r[20]), za: num(r[1]), firma: val(r[2]), gewerk: val(r[3]), leistung: val(r[4]), renr: val(r[5]), redat: dat(r[6]), eingang: dat(r[7]),
+    weiter: dat(r[8]), betrag: num(r[9]), skonto: num(r[10]), skontiert: num(r[11]), einbehalt: num(r[12]), zahl: num(r[13]), nzf: num(r[14]),
+    zf: num(r[15]), antrag: val(r[16]), angew: dat(r[17]), sz: val(r[18]) }));
   return D;
 }
 

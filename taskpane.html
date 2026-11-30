@@ -35,6 +35,7 @@
   <div style="font-size:12px;color:var(--sec)">Geöffnete Kostenübersicht</div>
   <div class="proj" id="proj">–</div>
   <div style="margin-top:12px"><button class="primary" id="go" disabled>Bericht erstellen</button></div>
+  <div style="margin-top:8px"><button class="secondary" id="gozl" disabled>Zahlungsliste erstellen (A3)</button></div>
   <div style="margin-top:8px"><button class="secondary" id="gokr" disabled>Kostenrahmen erstellen (A4)</button></div>
   <div id="status">Wird geladen …</div>
 </div>
@@ -117,11 +118,13 @@ async function freezeStand(){
   } catch (e) { $("fstatus").textContent = e.message || String(e); $("fstatus").style.color = "#D70015"; }
   $("freeze").disabled = false;
 }
-async function create(){
-  $("go").disabled = true; status("Daten werden gelesen …");
+async function create(only){
+  const btn = only === "zl" ? "gozl" : "go";
+  $(btn).disabled = true; status("Daten werden gelesen …");
   try {
     const R = await readWorkbook();
     const D = buildData(R);
+    if (only === "zl") D.only = "zl";
     $("proj").textContent = D.proj || "(ohne Projektname)";
     const hash = await encodeData(D);
     reportUrl = new URL("bericht.html", location.href).href + "#" + hash;
@@ -129,12 +132,12 @@ async function create(){
     $("frame").src = new URL("bericht.html?vorschau", location.href).href + "#" + hash;
     $("out").style.display = "block"; $("prev").style.display = "block"; fitPreview();
     $("link").value = reportUrl;
-    status("Bericht erstellt – Stand " + (D.stand || "") + ".");
-    if ($("freezeWithReport").checked) await freezeStand();
+    status((only === "zl" ? "Zahlungsliste" : "Bericht") + " erstellt – Stand " + (D.stand || "") + ".");
+    if (only !== "zl" && $("freezeWithReport").checked) await freezeStand();
   } catch (e) {
     status(e.message || String(e), true);
   }
-  $("go").disabled = false;
+  $(btn).disabled = false;
 }
 let prevMode = "a3";
 function fitPreview(){
@@ -181,8 +184,8 @@ async function copyLink(){
 
 Office.onReady(async info => {
   if (info.host !== Office.HostType.Excel) { status("Dieses Add-in läuft nur in Excel.", true); return; }
-  $("go").onclick = create; $("open").onclick = openReport; $("copy").onclick = copyLink; $("freeze").onclick = freezeStand; $("gokr").onclick = createKR;
-  $("go").disabled = false; $("freeze").disabled = false; $("gokr").disabled = false;
+  $("go").onclick = () => create(); $("gozl").onclick = () => create("zl"); $("open").onclick = openReport; $("copy").onclick = copyLink; $("freeze").onclick = freezeStand; $("gokr").onclick = createKR;
+  $("go").disabled = false; $("freeze").disabled = false; $("gokr").disabled = false; $("gozl").disabled = false;
   try { $("freezeWithReport").checked = localStorage.getItem("kb_freeze") === "1"; } catch (e) {}
   $("freezeWithReport").onchange = () => { try { localStorage.setItem("kb_freeze", $("freezeWithReport").checked ? "1" : "0"); } catch (e) {} };
   try {
