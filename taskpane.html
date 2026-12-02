@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kostenbericht</title>
 <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-<script src="builddata.js"></script>
+<script src="builddata.js?v=20261202"></script>
 <style>
   :root{--ink:#1D1D1F;--sec:#86868B;--hair:#E5E5EA;--bg:#F5F5F7;--blue:#0A84FF;--red:#D70015}
   *{box-sizing:border-box}
@@ -29,7 +29,7 @@
 </head>
 <body>
 <h1>Kostenbericht</h1>
-<div class="sub">Bericht als PDF · A3 quer  ·  Kostenrahmen · A4 hoch</div>
+<div class="sub">Bericht als PDF · A3 quer  ·  Kostenrahmen · A4 hoch  ·  <span style="opacity:.6">Version 20261202</span></div>
 
 <div class="card">
   <div style="font-size:12px;color:var(--sec)">Geöffnete Kostenübersicht</div>
@@ -127,9 +127,9 @@ async function create(only){
     if (only === "zl") D.only = "zl";
     $("proj").textContent = D.proj || "(ohne Projektname)";
     const hash = await encodeData(D);
-    reportUrl = new URL("bericht.html", location.href).href + "#" + hash;
+    reportUrl = new URL("bericht.html?v=20261202", location.href).href + "#" + hash;
     prevMode = "a3";
-    $("frame").src = new URL("bericht.html?vorschau", location.href).href + "#" + hash;
+    $("frame").src = new URL("bericht.html?vorschau&v=20261202", location.href).href + "#" + hash;
     $("out").style.display = "block"; $("prev").style.display = "block"; fitPreview();
     $("link").value = reportUrl;
     status((only === "zl" ? "Zahlungsliste" : "Bericht") + " erstellt – Stand " + (D.stand || "") + ".");
@@ -157,9 +157,9 @@ async function createKR(){
       return buildKR(r.values, r.text);
     });
     const hash = await encodeData(D);
-    reportUrl = new URL("bericht.html", location.href).href + "#" + hash;
+    reportUrl = new URL("bericht.html?v=20261202", location.href).href + "#" + hash;
     prevMode = "a4";
-    $("frame").src = new URL("bericht.html?vorschau", location.href).href + "#" + hash;
+    $("frame").src = new URL("bericht.html?vorschau&v=20261202", location.href).href + "#" + hash;
     $("out").style.display = "block"; $("prev").style.display = "block"; fitPreview();
     $("link").value = reportUrl;
     status("Kostenrahmen erstellt.");
