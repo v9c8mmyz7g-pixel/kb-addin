@@ -66,9 +66,9 @@ function buildKR(X, XT) {
   const row = r => X[r - 1] || [];
   const sd = row(2)[1], toD = x => { const d = new Date(Date.UTC(1899, 11, 30) + Math.round(x) * 864e5); return String(d.getUTCDate()).padStart(2, "0") + "." + String(d.getUTCMonth() + 1).padStart(2, "0") + "." + d.getUTCFullYear(); };
   const kr = { proj: v(row(2)[0]), stand: typeof sd === "number" ? toD(sd) : v((XT[1] || [])[1]), basis: v(row(2)[2]) || "brutto", mwst: n(row(2)[3]), bauherr: v(row(2)[4]) };
-  kr.parts = []; for (let r = 4; r <= 8; r++) { const a = row(r); kr.parts.push({ teil: v(a[0]), name: v(a[1]), bri: n(a[2]), bgf: n(a[3]), nuf: n(a[4]), anteil: n(a[5]), kosten: n(a[6]) }); }
-  const s = row(10); kr.sum = { bri: n(s[2]), bgf: n(s[3]), nuf: n(s[4]), kosten: n(s[6]) };
-  kr.src = []; for (let r = 12; r <= 19; r++) { const a = row(r); kr.src.push({ teil: v(a[0]), name: v(a[1]), bri: n(a[2]), bgf: n(a[3]), nuf: n(a[4]), kosten: n(a[5]), nutzen: v(a[6]) }); }
+  kr.parts = []; for (let r = 4; r <= 8; r++) { const a = row(r); kr.parts.push({ teil: v(a[0]), name: v(a[1]), bri: n(a[2]), bgf: n(a[3]), nuf: n(a[4]), anteil: n(a[5]), kosten: n(a[6]), wf: n(a[7]) }); }
+  const s = row(10); kr.sum = { bri: n(s[2]), bgf: n(s[3]), nuf: n(s[4]), kosten: n(s[6]), wf: n(s[7]) };
+  kr.src = []; for (let r = 12; r <= 19; r++) { const a = row(r); kr.src.push({ teil: v(a[0]), name: v(a[1]), bri: n(a[2]), bgf: n(a[3]), nuf: n(a[4]), kosten: n(a[5]), nutzen: v(a[6]), wf: n(a[7]) }); }
   const a = row(22); kr.adj = { mean: n(a[0]), bpiA: n(a[1]), bpiB: n(a[2]), bpi: n(a[3]), region: n(a[4]), regf: n(a[5]), rnd: n(a[6]), result: n(a[7]) };
   kr.zus = []; for (let r = 24; r <= 31; r++) { const z = row(r); kr.zus.push({ pos: v(z[0]), zu: v(z[1]), pausch: n(z[2]), pct: n(z[3]), bem: v(z[4]), betrag: n(z[5]) }); }
   kr.res = []; for (let r = 34; r <= 37; r++) { const z = row(r); kr.res.push({ label: String(v(z[0]) || "").replace(/\s{2,}/g, "  "), netto: n(z[1]), brutto: n(z[2]), m2: n(z[3]) }); }

@@ -179,29 +179,29 @@ function renderKR(D){
   document.head.appendChild(st);
   document.getElementById("pbar").querySelector("span").innerHTML = "<b>Kostenrahmen</b> · zum Speichern: Drucken → „Als PDF sichern“, Format A4 hoch, Ränder „Keine“";
   const de0 = v => (v==null||v==="")?"":Math.round(v).toLocaleString("de-DE");
-  const de1 = v => (v==null||v==="")?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
+  const de1 = v => (v==null||v==="")?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:3});
   const de3 = v => (v==null||v==="")?"":Number(v).toLocaleString("de-DE",{minimumFractionDigits:3,maximumFractionDigits:3});
   const eur = v => (v==null||v==="")?"–":de0(v)+" €";
   const pc = (v,d=0) => (v==null||v==="")?"":(Number(v)*100).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+" %";
   const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const TC = {1:"#0A84FF",2:"#BF5AF2",3:"#FF9F0A"};
   const tag = t => t==null||t===""?"":`<span class="ktag" style="color:${TC[t]||"#86868B"};box-shadow:inset 0 0 0 1px ${TC[t]||"#C7C7CC"}">${esc(t)}</span>`;
-  const parts = K.parts.filter(p => p.name || p.bri || p.bgf || p.nuf);
-  const src = K.src.filter(s => s.name || s.bri || s.bgf || s.nuf);
+  const parts = K.parts.filter(p => p.name || p.bri || p.bgf || p.nuf || p.wf);
+  const src = K.src.filter(s => s.name || s.bri || s.bgf || s.nuf || s.wf);
   const zus = K.zus.filter(z => z.pos);
   const A = K.adj;
-  let h = `<div class="head"><div><h1>Kostenrahmen</h1><div class="proj">${esc(K.proj)}</div>
+  let h = `<div class="head"><div><h1>Kostenrahmen <span style="font-weight:500;font-size:20px;color:var(--sec)">(1. Kostenschätzung)</span></h1><div class="proj">${esc(K.proj)}</div>
       <div class="sub">nach DIN 276 · Kennwertverfahren · Bauwerkskosten KG 300 + 400 gemeinsam</div></div>
     <div class="meta">${K.bauherr?`Bauherr <b>${esc(K.bauherr)}</b><br>`:""}Stand <b>${esc(K.stand)}</b><br>${K.basis==="netto"?"Kennwerte netto – Ergebnis brutto umgerechnet":"Beträge brutto inkl. MwSt"}</div></div>`;
   h += `<div class="card kcard"><div class="ch"><h2>Gebäudeteile und Bezugsgrößen</h2><span class="note">Kennwerte ${esc(K.basis||"brutto")}</span></div>
-    <table class="kt"><tr><th class="c">Teil</th><th class="l">Bezeichnung</th><th>BRI m³</th><th>BGF m²</th><th>NUF m²</th><th>Anteil BGF</th><th>Kosten Teil</th></tr>
-    ${parts.map(p=>`<tr><td class="c">${tag(p.teil)}</td><td class="l">${esc(p.name)}</td><td>${de1(p.bri)}</td><td>${de1(p.bgf)}</td><td>${de1(p.nuf)}</td><td class="sec">${pc(p.anteil)}</td><td class="b">${eur(p.kosten)}</td></tr>`).join("")}
-    <tr class="t"><td></td><td class="l">Summe</td><td>${de1(K.sum.bri)}</td><td>${de1(K.sum.bgf)}</td><td>${de1(K.sum.nuf)}</td><td></td><td>${eur(K.sum.kosten)}</td></tr></table>
+    <table class="kt"><tr><th class="c">Teil</th><th class="l">Bezeichnung</th><th>BRI m³</th><th>BGF m²</th><th>NUF m²</th><th>WF m²</th><th>Anteil BGF</th><th>Kosten Teil</th></tr>
+    ${parts.map(p=>`<tr><td class="c">${tag(p.teil)}</td><td class="l">${esc(p.name)}</td><td>${de1(p.bri)}</td><td>${de1(p.bgf)}</td><td>${de1(p.nuf)}</td><td>${de1(p.wf)}</td><td class="sec">${pc(p.anteil)}</td><td class="b">${eur(p.kosten)}</td></tr>`).join("")}
+    <tr class="t"><td></td><td class="l">Summe</td><td>${de1(K.sum.bri)}</td><td>${de1(K.sum.bgf)}</td><td>${de1(K.sum.nuf)}</td><td>${de1(K.sum.wf)}</td><td></td><td>${eur(K.sum.kosten)}</td></tr></table>
     <div class="knote">MwSt-Satz ${pc(K.mwst)} (Blatt KB)</div></div>`;
   h += `<div class="card kcard"><div class="ch"><h2>Vergleichswerte</h2><span class="note">„nein“ = nicht im Mittel</span></div>
-    <table class="kt"><tr><th class="c">Teil</th><th class="l">Quelle / Vergleichsobjekt</th><th>€/m³ BRI</th><th>€/m² BGF</th><th>€/m² NUF</th><th>Kosten Teil</th><th class="c">nutzen</th></tr>
-    ${src.map(s=>`<tr class="${s.nutzen==="nein"?"off":""}"><td class="c">${tag(s.teil)}</td><td class="l">${esc(s.name)}</td><td>${de0(s.bri)}</td><td>${de0(s.bgf)}</td><td>${de0(s.nuf)}</td><td class="b">${eur(s.kosten)}</td><td class="c">${esc(s.nutzen)}</td></tr>`).join("")}</table>
-    <div class="knote">Kosten Teil = Mittel aus BRI-, BGF- und NUF-Ansatz mit den Flächen des zugeordneten Gebäudeteils.</div></div>`;
+    <table class="kt"><tr><th class="c">Teil</th><th class="l">Quelle / Vergleichsobjekt</th><th>€/m³ BRI</th><th>€/m² BGF</th><th>€/m² NUF</th><th>€/m² WF</th><th>Kosten Teil</th><th class="c">nutzen</th></tr>
+    ${src.map(s=>`<tr class="${s.nutzen==="nein"?"off":""}"><td class="c">${tag(s.teil)}</td><td class="l">${esc(s.name)}</td><td>${de0(s.bri)}</td><td>${de0(s.bgf)}</td><td>${de0(s.nuf)}</td><td>${de0(s.wf)}</td><td class="b">${eur(s.kosten)}</td><td class="c">${esc(s.nutzen)}</td></tr>`).join("")}</table>
+    <div class="knote">Kosten Teil = Mittel aus den eingetragenen Ansätzen (BRI, BGF, NUF, WF) mit den Flächen des zugeordneten Gebäudeteils.</div></div>`;
   h += `<div class="card kcard"><div class="ch"><h2>Anpassung an Zeitpunkt und Region</h2></div><div class="tiles">
     <div class="tile"><div class="tl">Summe Gebäudeteile</div><div class="tv">${de0(A.mean)}</div><div class="ts">Mittel je Teil, summiert</div></div><div class="arr">›</div>
     <div class="tile"><div class="tl">Baupreisindex</div><div class="tv">× ${de3(A.bpi)}</div><div class="ts">${de1(A.bpiA)} / ${de1(A.bpiB)}</div></div><div class="arr">›</div>
@@ -209,7 +209,7 @@ function renderKR(D){
     <div class="tile res"><div class="tl">aufgerundet</div><div class="tv">${eur(A.result)}</div><div class="ts">auf ${de0(A.rnd)} €</div></div></div></div>`;
   h += `<div class="card kcard"><div class="ch"><h2>Zuschläge und weitere Kostengruppen</h2></div>
     <table class="kt"><tr><th class="l">Position</th><th class="l">Zuordnung</th><th>pauschal €</th><th>% Bauwerk</th><th class="l">Bemerkung</th><th>Betrag</th></tr>
-    ${zus.map(z=>`<tr><td class="l">${esc(z.pos)}</td><td class="l b">${esc(z.zu)}</td><td>${de0(z.pausch)}</td><td>${z.pct?pc(z.pct,1):""}</td><td class="l sec">${esc(z.bem)}</td><td>${eur(z.betrag)}</td></tr>`).join("")}</table>
+    ${zus.map(z=>`<tr><td class="l">${esc(z.pos)}</td><td class="l b">${esc(z.zu)}</td><td>${de0(z.pausch)}</td><td>${z.pct?pc(z.pct,1):""}</td><td class="l sec">${esc(z.bem)}</td><td>${z.betrag?eur(z.betrag):`<span style="color:var(--sec)">zzgl.</span>`}</td></tr>`).join("")}</table>
     <div class="knote">% Bauwerk = Bauwerkskosten aus Kennwerten + pauschale Zuschläge KG 300+400. Beträge in derselben Basis (brutto/netto) wie die Kennwerte.</div></div>`;
   h += `<div class="card kcard"><div class="ch"><h2>Kostenrahmen</h2></div>
     <table class="kt res"><tr><th class="l">Kostengruppe</th><th>netto</th><th>brutto</th><th>€/m² BGF</th></tr>
@@ -392,11 +392,11 @@ const ZL = D.zl || [];
 const pages3 = [];
 if (ZL.length) {
   const d2 = s => s ? String(s).replace(/\.(\d{2})(\d{2})$/, ".$2") : "";
-  const ZCOL = `<colgroup><col style="width:52px"><col style="width:36px"><col style="width:116px"><col style="width:96px"><col>
-    <col style="width:90px"><col style="width:64px"><col style="width:64px"><col style="width:64px"><col style="width:92px"><col style="width:60px">
+  const ZCOL = `<colgroup><col style="width:52px"><col style="width:36px"><col style="width:112px"><col style="width:90px"><col>
+    <col style="width:104px"><col style="width:64px"><col style="width:64px"><col style="width:64px"><col style="width:92px"><col style="width:60px">
     <col style="width:92px"><col style="width:70px"><col style="width:92px"><col style="width:76px"><col style="width:92px"><col style="width:46px"><col style="width:80px"><col style="width:52px"></colgroup>`;
-  const zhead = `<div class="ovh"><table class="ov zl">${ZCOL}<tr><th class="kgc"></th><th class="l">Nr.</th><th class="l">Firma</th><th class="l">Gewerk</th><th class="l">für geleistete Arbeiten</th>
-    <th class="l">Rechnung<br>Nr.</th><th class="l">Rechnungs-<br>datum</th><th class="l">Eingang<br>Büro</th><th class="l">weiter-<br>geleitet</th><th>Rechnungs-<br>betrag brutto</th><th>Skonto</th>
+  const zhead = `<div class="ovh"><table class="ov zl">${ZCOL}<tr><th class="kgc"></th><th class="l">Nr.<br>ZA</th><th class="l">Firma</th><th class="l">Gewerk</th><th class="l">für geleistete Arbeiten</th>
+    <th class="l">Rechnungs-<br>Nr. (Firma)</th><th class="l">Rechnungs-<br>datum</th><th class="l">Eingang<br>Büro</th><th class="l">weiter-<br>geleitet</th><th>Rechnungs-<br>betrag brutto</th><th>Skonto</th>
     <th>brutto<br>skontiert</th><th>Einbehalt</th><th>Zahlbetrag<br>(Baukonto)</th><th>nicht zuwen-<br>dungsfähig</th><th>zuwendungs-<br>fähig</th><th style="text-align:center">Antrag</th><th class="l">angewiesen</th><th style="text-align:center">Schlussz.-<br>Nr.</th></tr></table></div>`;
   const zrow = (z, i) => `<td class="nr l" style="color:var(--ink)">${z.za!=null?"B"+z.za:""}</td><td class="l">${esc(z.firma||"")}</td><td class="l sec">${esc(z.gewerk||"")}</td><td class="l bem" style="max-width:none">${esc(z.leistung||"")}</td>
     <td class="l">${esc(z.renr||"")}</td><td class="l">${d2(z.redat)}</td><td class="l sec">${d2(z.eingang)}</td><td class="l sec">${d2(z.weiter)}</td>
